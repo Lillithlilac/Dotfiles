@@ -1,0 +1,44 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "~/.config/fastfetch/RivSleep.png",
+    "position": "left",
+    "padding": {
+      "right": 1,
+      "left": 2,
+      "top": 2
+    },
+    "height": 12
+  },
+  "display": {
+    "separator": "",
+    "color": {
+      "keys": "magenta",
+      "title": "blue"
+    },
+    "key": {
+      "width": 13 //remember to change this when you change linelen in the custom module lua config thing. Add 3 to that number for format string to just touch, add more for padding :]
+    },
+    "bar": {
+      "width": 8,
+      "char": {
+        "elapsed": "\u25a0",
+        "total": "-"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "\u001b[38;2;193;128;255m",
+        "yellow": "\u001b[38;2;242;160;221m",
+        "red": "\u001b[38;2;230;230;230m"
+      }
+    }
+  },
+  "modules": [   
+    {
+      "type": "custom",
+      "key": "lua: return 'lua works'"
+    }
+  ]
+}
