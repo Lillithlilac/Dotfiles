@@ -54,19 +54,21 @@
     description = "lielac";
     extraGroups = [ "networkmanager" "wheel" "input" ];
     packages = with pkgs; [
-	yazi
-	kitty
-	zathura
-	firefox
-	cmus
-	texliveSmall
-	vesktop
-	xdg-desktop-portal-termfilechooser
-	bibata-cursors
-	steam
-	olympus
-	prismlauncher
-	bluetui
+			yazi
+			kitty
+			zathura
+			firefox
+			cmus
+			texliveSmall
+			vesktop
+			xdg-desktop-portal-termfilechooser
+			bibata-cursors
+			steam
+			olympus
+			prismlauncher
+			bluetui
+			btop
+			fastfetch-unwrapped
   ];
     useDefaultShell = false;
     shell = pkgs.zsh;

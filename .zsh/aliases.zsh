@@ -2,3 +2,4 @@ alias vsmc="LD_PRELOAD=~/Downloads/LinuxTest/VSMC2_Data/Plugins/libStandaloneFil
 alias q=exit 
 alias v=nvim
 alias scug=fastfetch
+alias update="sudo nixos-rebuild switch --flake /home/lielac/Dotfiles/nixos"
