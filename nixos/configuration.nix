@@ -69,7 +69,8 @@
 			bluetui
 			btop
 			fastfetch-lua
-  ];
+			lua5_5
+		];
     useDefaultShell = false;
     shell = pkgs.zsh;
   };
@@ -77,60 +78,58 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-	ly
-	niri
-	wofi
-	zsh
-	neovim
-	git
-	zsh
-	cava
-	mpv
-	noctalia
-	libxcursor
-	xwayland
-	xwayland-satellite
-	unzip
+		ly
+		niri
+		wofi
+		zsh
+		neovim
+		git
+		zsh
+		cava
+		mpv
+		noctalia
+		libxcursor
+		xwayland
+		xwayland-satellite
+		unzip
+		starship
   ];
- fonts.packages = with pkgs; [
- 	nerd-fonts.jetbrains-mono
- ];
-nix.settings.experimental-features = [ "nix-command" "flakes" ];
+	fonts.packages = with pkgs; [
+		nerd-fonts.jetbrains-mono
+	];
+	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-programs.neovim = {
-	enable = true;
-	defaultEditor = true;
-};
+	programs.neovim = {
+		enable = true;
+		defaultEditor = true;
+	};
 
-programs.niri.enable = true;
-programs.zsh = {
-  enable = true;
-  enableCompletion = true;
-  autosuggestions.enable = true;
-  syntaxHighlighting.enable = true;  
-  ohMyZsh = {
-    enable = true;
-    plugins = [
-      "git"
-    ];
-  };
-};
-programs.steam = {
-enable = true;
-};
-programs.xwayland.enable = true;
-services.displayManager.ly.enable = true;
-programs.git = {
-  enable = true;
-};
-xdg.portal = { 
-	enable = true;
-	extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
-};
+	programs.niri.enable = true;
+	programs.zsh = {
+		enable = true;
+		enableCompletion = true;
+		autosuggestions.enable = true;
+		syntaxHighlighting.enable = true;  
+		ohMyZsh = {
+			enable = true;
+			plugins = [
+				"git"
+			];
+		};
+	};
+	programs.steam = {
+		enable = true;
+	};
+	programs.xwayland.enable = true;
+	services.displayManager.ly.enable = true;
+	programs.git = {
+		enable = true;
+	};
+	xdg.portal = { 
+		enable = true;
+		extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+	};
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

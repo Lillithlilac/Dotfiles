@@ -18,7 +18,28 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "sable": "sable"
+      }
+    },
+    "sable": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797584303,
+        "narHash": "sha256-2EIwq04x2a0u0GHgaDkfyWs64b7grCH3D/GjIDEOHqY=",
+        "ref": "refs/heads/main",
+        "rev": "84fa58d173240b786d4966e67d25d07be3534e40",
+        "revCount": 9602,
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.sable.moe/SableClient/sable-next"
       }
     }
   },

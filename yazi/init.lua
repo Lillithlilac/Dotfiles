@@ -3,9 +3,15 @@ require("full-border"):setup {
 	-- Available values: "plain", "rounded"
 	set = "rounded",
 }
--- require("omp"):setup({ config = "~/.config/dracula.omp.json" })
-require("omp"):setup({ config = "~/Dotfiles/yazi/dracula.omp.json" })
--- require("omp"):setup()
+require("starship"):setup({
+    hide_flags = false,
+    flags_after_prompt = true,
+    -- Custom starship configuration file to use
+    config_file = "~/.config/starship.toml",
+    show_right_prompt = true,
+    hide_count = false,
+    count_separator = "",
+})
 require("bunny"):setup({
   hops = {
     { key = "/",          path = "/",                                    },
@@ -16,7 +22,7 @@ require("bunny"):setup({
     { key = "D",          path = "~/Documents",    desc = "Documents"    },
     { key = { "c", "c" }, path = "~/.config",      desc = "Config files" },
     { key = { "c", "n" }, path = "~/.config/niri",      desc = "niri" },
-    { key = { "c", "N" }, path = "/etc/nixos",      desc = "nix" },
+    { key = { "c", "N" }, path = "~/Dotfiles/nixos",      desc = "nix" },
     { key = { "c", "v" }, path = "~/.config/nvim",      desc = "nvim" },
     { key = { "c", "y" }, path = "~/.config/yazi",      desc = "yazi" },
     { key = { "c", "d" }, path = "~/Dotfiles",      desc = "dotfiles" },
