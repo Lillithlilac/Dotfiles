@@ -3,6 +3,7 @@ binds {
     Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
     Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
+		Mod+Shift+B { spawn-sh "noctalia msg bar-toggle"; }
 
 
     //application keybinds
@@ -11,7 +12,7 @@ binds {
     Mod+B hotkey-overlay-title="Open a Browser: Firefox" { spawn "firefox"; }
     Mod+C hotkey-overlay-title="Opens Vesktop (discord)"{ spawn "vesktop"; }
     Mod+E hotkey-overlay-title="Opens File manager: yazi"{ spawn-sh "kitty yazi"; }
-    Mod+Shift+C hotkey-overlay-title="Opens cava (glsl)" {spawn "cava"; }
+    Mod+Shift+C hotkey-overlay-title="Opens cava (Transparent BG)" {spawn-sh "kitty -o background_opacity=0.0 cava"; }
     
     //screenshot
     Mod+Shift+S hotkey-overlay-title="Opens Main screenshot UI" { screenshot; }

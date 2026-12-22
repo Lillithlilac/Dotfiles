@@ -1,3 +1,6 @@
 clear
 add ~/Music/
 update-cache -fd
+bind -f common q quit
+bind -f common h win-next
+bind -f common l win-next
