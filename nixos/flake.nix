@@ -10,12 +10,13 @@
 	};
 
   outputs = { self, nixpkgs, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-			specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
+		nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+		system = "x84_86-linux";
+		specialArgs = { inherit inputs; };
+			modules = [
+				./configuration.nix
 				(import ./overlays)
-      ];
-    };
-  };
+			];
+		};
+	}; 
 }

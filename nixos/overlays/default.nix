@@ -8,6 +8,7 @@
 				fastfetch-unwrapped = fastfetch-lua-unwrapped; 
 				extraRuntimeDependencies = (prev.extraRuntimeDependencies or []) ++ [prev.lua5_5];
 			};
+			sable-desktop = prev.callPackage ./inputs.sable.packages.x84_64-linux.sable-desktop.nix { };
 		})
 	];
 }
