@@ -55,6 +55,7 @@
     extraGroups = [ "networkmanager" "wheel" "input" ];
     packages = with pkgs; [
 			yazi
+			nicotine-plus
 			kitty
 			zathura
 			firefox
@@ -70,6 +71,7 @@
 			btop
 			fastfetch-lua
 			lua5_5
+			qbittorrent
 		];
     useDefaultShell = false;
     shell = pkgs.zsh;
@@ -159,7 +161,6 @@
       };
     };
   };
-
   hardware.graphics.enable = true;
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;

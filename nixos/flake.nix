@@ -11,10 +11,10 @@
 
   outputs = { self, nixpkgs, ... }@inputs: {
 		nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-		system = "x84_86-linux";
-		specialArgs = { inherit inputs; };
+			specialArgs = { inherit inputs; };
 			modules = [
 				./configuration.nix
+				./vpn.nix
 				(import ./overlays)
 			];
 		};
