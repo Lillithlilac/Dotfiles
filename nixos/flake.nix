@@ -3,16 +3,20 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-		sable = {
-			url = "git+https://git.sable.moe/SableClient/sable-next";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};   
+		# sable = {
+		# 	url = "git+https://git.sable.moe/SableClient/sable-next";
+		# 	inputs.nixpkgs.follows = "nixpkgs";
+		# };   
 		home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-		umbriel = {
-			url = "github:noctalia-dev/umbriel";
+		# umbriel = {
+		# 	url = "github:noctalia-dev/umbriel";
+		# 	inputs.nixpkgs.follows = "nixpkgs";
+		# };
+		nixvim = {
+			url = "github:nix-community/nixvim";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};

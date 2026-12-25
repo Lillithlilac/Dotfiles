@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-			inputs.umbriel.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -93,7 +92,6 @@
 		xwayland-satellite
 		unzip
 		starship
-		inputs.sable.packages.${pkgs.stdenv.hostPlatform.system}.sable-desktop
   ];
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono
@@ -102,10 +100,6 @@
 
   programs.umbriel.enable = true;
 
-	programs.neovim = {
-		enable = true;
-		defaultEditor = true;
-	};
 
 	programs.niri.enable = true;
 	programs.zsh = {

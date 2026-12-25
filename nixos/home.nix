@@ -8,6 +8,7 @@ in {
   home.username = "lielac";
   home.homeDirectory = "/home/lielac";
 
+	imports = [ inputs.nixvim.homeModules.nixvim ];
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
   # when a new Home Manager release introduces backwards
@@ -28,13 +29,15 @@ in {
 		kitty
 		yazi
 		zathura
-		neovim
 	];
 
-	programs = {
-		cava = {
-			enable = true;
-		};
+	programs.cava.enable = true; 
+
+	programs.nixvim = {
+		enable = true;
+		defaultEditor = true;
+		nixpkgs.source = inputs.nixpkgs;
+		imports = [./nixvim];
 	};
 
 	xdg.configFile = {
@@ -50,9 +53,9 @@ in {
 		"kitty" = {
 			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
 		};
-		"nvim" = {
-			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
-		};
+#		"nvim" = {
+#			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
+#		};
 		"yazi" = {
 			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
 		};
