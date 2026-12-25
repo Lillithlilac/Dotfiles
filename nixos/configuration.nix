@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+			inputs.umbriel.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -104,6 +105,8 @@
 		nerd-fonts.jetbrains-mono
 	];
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  programs.umbriel.enable = true;
 
 	programs.neovim = {
 		enable = true;
