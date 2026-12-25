@@ -1,6 +1,8 @@
 { config, pkgs, inputs, ... }:
 
-{
+let
+	dotfiles = "${config.home.homeDirectory}/Dotfiles";
+in {
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home.username = "lielac";
@@ -15,7 +17,47 @@
   # the Home Manager release notes for a list of state version
   # changes in each release.
   home.stateVersion = "26.11";
-
+	
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+	home.packages = with pkgs; [
+		cava
+		mpv
+		cmus
+		kitty
+		yazi
+		zathura
+		neovim
+	];
+
+	programs = {
+		cava = {
+			enable = true;
+		};
+	};
+
+	xdg.configFile = {
+		"cava" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
+		};
+		"mpv" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/mpv";
+		};
+		"cmus" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cmus";
+		};
+		"kitty" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
+		};
+		"nvim" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
+		};
+		"yazi" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
+		};
+		"zathura" = {
+			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/zathura";
+		};
+	};
 }

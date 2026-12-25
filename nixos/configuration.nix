@@ -57,12 +57,8 @@
     description = "lielac";
     extraGroups = [ "networkmanager" "wheel" "input" ];
     packages = with pkgs; [
-			yazi
 			nicotine-plus
-			kitty
-			zathura
 			firefox
-			cmus
 			texliveSmall
 			vesktop
 			xdg-desktop-portal-termfilechooser
@@ -88,11 +84,9 @@
 		niri
 		wofi
 		zsh
-		neovim
+		#neovim
 		git
 		zsh
-		cava
-		mpv
 		noctalia
 		libxcursor
 		xwayland
