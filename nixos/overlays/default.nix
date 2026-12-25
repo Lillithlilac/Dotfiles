@@ -9,6 +9,21 @@
 				extraRuntimeDependencies = (prev.extraRuntimeDependencies or []) ++ [prev.lua5_5];
 			};
 			sable-desktop = prev.callPackage ./inputs.sable.packages.x84_64-linux.sable-desktop.nix { };
+
+			tex = (final.texliveMedium.withPackages (
+				ps: with ps; [
+					tikz-cd
+					quiver
+					polynom
+					siunitx
+					titlesec
+					latex-uni8
+					tcolorbox
+					rsfs
+					xcolor
+					spath3
+				]
+			));
 		})
 	];
 }

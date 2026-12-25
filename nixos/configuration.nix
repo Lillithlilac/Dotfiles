@@ -55,22 +55,6 @@
     isNormalUser = true;
     description = "lielac";
     extraGroups = [ "networkmanager" "wheel" "input" ];
-    packages = with pkgs; [
-			nicotine-plus
-			firefox
-			texliveSmall
-			vesktop
-			xdg-desktop-portal-termfilechooser
-			bibata-cursors
-			steam
-			olympus
-			prismlauncher
-			bluetui
-			btop
-			fastfetch-lua
-			lua5_5
-			qbittorrent
-		];
     useDefaultShell = false;
     shell = pkgs.zsh;
   };
@@ -78,21 +62,6 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   # List packages installed in system profile.
-  environment.systemPackages = with pkgs; [
-		ly
-		niri
-		wofi
-		zsh
-		#neovim
-		git
-		zsh
-		noctalia
-		libxcursor
-		xwayland
-		xwayland-satellite
-		unzip
-		starship
-  ];
 	fonts.packages = with pkgs; [
 		nerd-fonts.jetbrains-mono
 	];

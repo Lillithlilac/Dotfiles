@@ -21,6 +21,7 @@ require("bunny"):setup({
   --{ key = { "d", "t" },		path = "~/Desktop",							desc = "Desktop"						},
     { key = { "D" },				path = "~/Documents",						desc = "Documents"					},
     { key = { "d" },				path = "~/Downloads",						desc = "Downloads"					},
+    { key = { "L" },				path = "~/latex",								desc = "latex"							},
     { key = { "c", "c" },		path = "~/.config",							desc = "Config files"				},
     { key = { "c", "n" },		path = "~/.config/niri",				desc = "niri"								},
     { key = { "c", "N" },		path = "~/Dotfiles/nixos",			desc = "nix, <b-c> tho"			},

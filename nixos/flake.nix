@@ -23,15 +23,16 @@
 
   outputs = { self, nixpkgs, ... }@inputs: {
 		nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-			specialArgs = { inherit inputs; };
+			# specialArgs = { inherit inputs; };
 			modules = [
 				./configuration.nix
 				./vpn.nix
-				(import ./overlays)
+				./packages
+				./overlays
 
 				inputs.home-manager.nixosModules.home-manager
           {
-            home-manager.useGlobalPkgs = true;
+						home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.lielac = ./home.nix;

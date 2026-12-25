@@ -1,12 +1,9 @@
 { lib, ... }:
 {
-	# colorschemes = {
-	# 	nightfox = {
-	# 		enable = true;
-	# 		flavor = "duskfox";
-	# 	};
-	# };
-	colorschemes.dracula.enable = true;
+	colorschemes.nightfox = {
+		enable = true;
+		flavor = "duskfox";
+	};
 
 	clipboard = { 
 		register = "unnamedplus";

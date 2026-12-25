@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, config, pkgs, ... }:
 {
 	dependencies = {
 		ripgrep.enable = true;
@@ -32,10 +32,40 @@
 				};
 				"<leader>fg" = "live_grep";
 			};
+			settings = {
+				file_ignore_patterns = [
+					"^.git/"
+					"*.db"
+					"*.db.lock"
+					"*.aux"
+					"*.fdb_latexmk"
+					"*.fls"
+					"*.log"
+				];
+			};
 		};
 
 		transparent = {
 			enable = true;
 		};
+
+		vimtex = {
+			enable = true;
+			texlivePackage = pkgs.tex;
+			settings = {
+				compiler_method = "latexmk";
+				compiler_engine = "xelatex";
+				compiler_latexmk = {
+					options = [
+						"-synctex=0"
+						"-interaction=nonstopmode"
+						"-file-line-error"
+					];
+				};
+				view_method = "zathura";
+				syntax = "disabled";
+			};
+		};
+
 	};
 }

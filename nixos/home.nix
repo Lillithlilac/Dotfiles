@@ -3,25 +3,22 @@
 let
 	dotfiles = "${config.home.homeDirectory}/Dotfiles";
 in {
-  # Home Manager needs a bit of information about you and the
-  # paths it should manage.
   home.username = "lielac";
   home.homeDirectory = "/home/lielac";
-
-	imports = [ inputs.nixvim.homeModules.nixvim ];
-  # This value determines the Home Manager release that your
-  # configuration is compatible with. This helps avoid breakage
-  # when a new Home Manager release introduces backwards
-  # incompatible changes.
-  #
-  # You can update Home Manager without changing this value. See
-  # the Home Manager release notes for a list of state version
-  # changes in each release.
   home.stateVersion = "26.11";
-	
-  # Let Home Manager install and manage itself.
+
   programs.home-manager.enable = true;
 
+	imports = [ 
+		inputs.nixvim.homeModules.nixvim
+	];
+	programs.git = {
+		enable = true;
+		settings = {
+			user.name = "lielac";
+			user.email = "lilly@invisibility.com";
+		};
+	};
 	home.packages = with pkgs; [
 		cava
 		mpv
@@ -29,6 +26,8 @@ in {
 		kitty
 		yazi
 		zathura
+		latexrun
+		tex
 	];
 
 	programs.cava.enable = true; 
@@ -37,7 +36,10 @@ in {
 		enable = true;
 		defaultEditor = true;
 		nixpkgs.source = inputs.nixpkgs;
-		imports = [./nixvim];
+		imports = [
+			./nixvim
+			./overlays
+		];
 	};
 
 	xdg.configFile = {
@@ -53,9 +55,6 @@ in {
 		"kitty" = {
 			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
 		};
-#		"nvim" = {
-#			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
-#		};
 		"yazi" = {
 			source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
 		};
