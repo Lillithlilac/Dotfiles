@@ -22,10 +22,16 @@ window-rule {
 }
 
 window-rule {
-	match title=r#"cava"#
+	match title="cava"
+	exclude title="Yazi"
 	opacity 1.0
 	border {
 		off
+	}
+	background-effect {
+		blur false
+		xray false
+		noise 0
 	}
 }
 //fixes certain windows from being colored instead of being transparent

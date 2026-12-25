@@ -22,7 +22,7 @@ sensitivity = 100
 
 # The number of bars (0-512). 0 sets it to auto (fill up console).
 # Bars' width and space between bars in number of characters.
-; bars = 0
+; bars = 64
 ; bar_width = 2
 ; bar_spacing = 1
 # bar_height is only used for output in "noritake" format
@@ -40,7 +40,7 @@ sensitivity = 100
 ; center_align = 1
 
 # max height of bars in terminal, in percent of terminal height.
-; max_height = 100
+max_height = 90
 
 # Lower and higher cutoff frequencies for lowest and highest bars
 # the bandwidth of the visualizer.

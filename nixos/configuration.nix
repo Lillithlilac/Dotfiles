@@ -23,6 +23,8 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+	networking.wireless.iwd.enable = true;
+	networking.networkmanager.wifi.backend = "iwd";
 
   # Set your time zone.
   time.timeZone = "America/Los_Angeles";
@@ -166,7 +168,9 @@
   services.upower.enable = true;
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall.allowedUDPPortRanges = [
+		{ from = 50000; to = 65535; } 
+	];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
