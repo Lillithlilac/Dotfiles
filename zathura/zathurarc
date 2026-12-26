@@ -1,4 +1,7 @@
-set default-bg "rgba(39, 39, 57, 0)"
+set recolor true
+set recolor-lightcolor "rgba(0, 0, 0, 0)"
+set recolor-darkcolor "#e5e9f0"
+set default-bg "rgba(27,27,39, 0.5)"
 set inputbar-bg "rgba(39, 39, 57, 0)"
 set notification-fg "rgba(39, 39, 57, 0)"
 set statusbar-bg "rgba(39, 39, 57, 0)"
