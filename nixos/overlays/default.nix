@@ -22,6 +22,8 @@
 					rsfs
 					xcolor
 					spath3
+					mnsymbol
+					pgfplots
 				]
 			));
 		})

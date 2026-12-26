@@ -1,7 +1,7 @@
 { lib, ... }:
 {
 	colorschemes.nightfox = {
-		enable = true;
+		enable = false;
 		flavor = "duskfox";
 	};
 
@@ -21,6 +21,8 @@
 		termguicolors = true;
 		foldlevel = 99;
 		foldlevelstart = 99;
+		showmode = false;
+		signcolumn = "yes"; 
 	};
 
 	lsp = {
